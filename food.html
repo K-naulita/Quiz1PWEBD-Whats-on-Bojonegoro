@@ -3,58 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Food</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/food.css">
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/feather-icons"></script>
+  <title>Food — Let's Scoop!</title>
+  <meta name="theme-color" content="#000000">
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Bootstrap JS Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/food.css">
+  <script src="https://unpkg.com/feather-icons"></script>
 </head>
-<body>
-  
-  <!-- Navbar -->
- <nav class="navbar navbar-expand-lg navbar-dark" style="background: rgba(0,0,0,0.4); position: sticky; top: 0; z-index: 1000;">
+<body class="page-food">
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark site-nav">
   <div class="container justify-content-center">
-    <!-- Toggler untuk mobile -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavProfile">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-
-    <div class="collapse navbar-collapse justify-content-center" id="navbarNavProfile">
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
       <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link" href="index.html"><i data-feather="home"></i></a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="profile.html">Profile</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="hometown.html">Hometown</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="food.html">Food</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="places.html">Places</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html" aria-label="Home"><i data-feather="home"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="hometown.html">Hometown</a></li>
+        <li class="nav-item"><a class="nav-link active" href="food.html" aria-current="page">Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="places.html">Places</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
-
+<main>
   <!-- Hero Section -->
-  <section class="food-hero">
+  <section class="food-hero" id="menu">
     <div class="hero-content">
-      <h1 class="title">Lets <br>Scoop!</h1>
-      <p class="subtitle">Your trip isn't complete without trying Bojonegoro's local food</p>
+      <h1 class="title"><span class="t1">Lets</span><br><span class="t2">Scoop!</span></h1>
+      <p class="subtitle" data-reveal style="--d:.6s">Your trip isn't complete without trying Bojonegoro's local food</p>
     </div>
-    <div class="food-menu">
+    <div class="food-menu" data-reveal="right" style="--d:.3s">
       <a href="#ledre" class="food-btn">Ledre</a>
       <a href="#buwuhan" class="food-btn">Sego Buwuhan</a>
       <a href="#lindri" class="food-btn">Gethuk Lindri</a>
@@ -62,53 +54,83 @@
       <a href="#wader" class="food-btn">Wader Kali</a>
       <a href="#mawut" class="food-btn">Sego Mawut</a>
     </div>
+    <a href="#ledre" class="scroll-hint" aria-label="Scroll to food list" data-scroll-to="#ledre"><i data-feather="chevron-down"></i></a>
   </section>
 
   <!-- Food Sections -->
   <section id="ledre" class="food-section" style="background-image: url('images/ledre.svg');">
-    <div class="food-card">
+    <div class="food-card" data-reveal="zoom">
+      <span class="num">01 / 06</span>
       <h2>Kue Ledre</h2>
       <p>A sweet and crispy snack made from banana and flour, rolled into thin wafers. It's a signature treat from Bojonegoro and popular as a travel souvenir.</p>
+      <a href="#menu" class="back-menu"><i data-feather="arrow-up"></i> Menu</a>
     </div>
   </section>
 
   <section id="buwuhan" class="food-section" style="background-image: url('images/buwuhan.svg');">
-    <div class="food-card">
+    <div class="food-card" data-reveal="zoom">
+      <span class="num">02 / 06</span>
       <h2>Sego Buwuhan</h2>
       <p>A traditional rice dish served with various side dishes during communal feasts. It reflects the togetherness and cultural heritage of Bojonegoro people.</p>
+      <a href="#menu" class="back-menu"><i data-feather="arrow-up"></i> Menu</a>
     </div>
   </section>
 
   <section id="lindri" class="food-section" style="background-image: url('images/lindri.svg');">
-    <div class="food-card">
+    <div class="food-card" data-reveal="zoom">
+      <span class="num">03 / 06</span>
       <h2>Kue Gethuk Lindri</h2>
       <p>A colorful cassava-based cake with a soft texture and sweet flavor. Often enjoyed with grated coconut, it's a nostalgic traditional snack.</p>
+      <a href="#menu" class="back-menu"><i data-feather="arrow-up"></i> Menu</a>
     </div>
   </section>
 
   <section id="flambe" class="food-section" style="background-image: url('images/flambe.svg');">
-    <div class="food-card">
+    <div class="food-card" data-reveal="zoom">
+      <span class="num">04 / 06</span>
       <h2>Nasi Flambe</h2>
       <p>A unique rice dish cooked with spices and then flambéed, giving it a smoky aroma and rich flavor. It's both a culinary treat and a visual experience when served.</p>
+      <a href="#menu" class="back-menu"><i data-feather="arrow-up"></i> Menu</a>
     </div>
   </section>
 
   <section id="wader" class="food-section" style="background-image: url('images/wader.png');">
-    <div class="food-card">
+    <div class="food-card" data-reveal="zoom">
+      <span class="num">05 / 06</span>
       <h2>Wader Kali</h2>
       <p>Small river fish fried until golden and crispy, served with sambal or warm rice. It's a local favorite for its simple yet savory taste.</p>
+      <a href="#menu" class="back-menu"><i data-feather="arrow-up"></i> Menu</a>
     </div>
   </section>
 
   <section id="mawut" class="food-section" style="background-image: url('images/mawut.png');">
-    <div class="food-card">
+    <div class="food-card" data-reveal="zoom">
+      <span class="num">06 / 06</span>
       <h2>Sego Mawut</h2>
       <p>A flavorful combination of fried rice and fried noodles, mixed with vegetables and spices. This dish is known for its rich taste and filling portion.</p>
+      <a href="#menu" class="back-menu"><i data-feather="arrow-up"></i> Menu</a>
     </div>
   </section>
+</main>
 
-  <script>
-    feather.replace();
-  </script>
+<!-- Titik navigasi section -->
+<nav class="section-dots" aria-label="Food sections">
+  <a href="#ledre" data-label="Ledre"></a>
+  <a href="#buwuhan" data-label="Sego Buwuhan"></a>
+  <a href="#lindri" data-label="Gethuk Lindri"></a>
+  <a href="#flambe" data-label="Nasi Flambe"></a>
+  <a href="#wader" data-label="Wader Kali"></a>
+  <a href="#mawut" data-label="Sego Mawut"></a>
+</nav>
+
+<footer class="site-footer">
+  <strong>What's on Bojonegoro</strong><span class="dot">•</span>Kartika Nana Naulita<span class="dot">•</span>5025241021
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to top"><i data-feather="arrow-up"></i></button>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

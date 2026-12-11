@@ -1,108 +1,135 @@
+/* =========================================================
+   places.css
+   ========================================================= */
 body {
   font-family: 'Poppins', sans-serif;
-  background: #000;
-  color: #190f0f;
   margin: 0;
+  --accent: #be070d;
+  --accent-text: #ff4d52;
+  --accent-2: #ffb347;
 }
 
-/* Navbar */
-.navbar {
-  background: rgba(0, 0, 0, 0.8) !important; 
-  transition: background 0.4s ease, padding 0.4s ease;
-  padding: 15px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
-
-.navbar.scrolled {
-  background: rgba(0,0,0,0.9) !important;
-  padding: 8px 20px;
-}
-
-.navbar-nav .nav-link {
-  color: #fefefe;
-  font-weight: 600;
-  margin: 0 20px;
-  transition: color 0.3s;
-  font-family: 'Poppins', sans-serif;
-}
-
-.navbar-nav .nav-link:hover,
-.navbar-nav .nav-link.active {
-  color: #be070d !important;
-}
-
-.navbar-nav .nav-link i {
-  vertical-align: middle;
-  font-size: 1.2rem;
-}
-
-/* Hero */
+/* ---------- Hero ---------- */
 .hero {
   height: 100vh;
+  min-height: 560px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero .hero-bg {
+  position: absolute;
+  inset: -8% 0;
+  background: url('../images/bg-places.png') center / cover no-repeat;
+  z-index: -3;
+  will-change: transform;
+}
+.hero .overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .55) 55%, rgba(0, 0, 0, .65) 100%);
+  z-index: -2;
 }
 
-.hero .overlay {
+/* percikan api yang naik */
+.embers { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.embers span {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.6);
+  bottom: -20px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #ff8a2b;
+  box-shadow: 0 0 10px 3px rgba(255, 120, 30, .8);
+  opacity: 0;
+  animation: ember 7s linear infinite;
+}
+.embers span:nth-child(1) { left: 8%;  animation-delay: 0s;   animation-duration: 8s; }
+.embers span:nth-child(2) { left: 20%; animation-delay: 1.8s; animation-duration: 6.5s; width: 4px; height: 4px; }
+.embers span:nth-child(3) { left: 33%; animation-delay: 3.4s; animation-duration: 9s; }
+.embers span:nth-child(4) { left: 47%; animation-delay: .9s;  animation-duration: 7.5s; width: 4px; height: 4px; }
+.embers span:nth-child(5) { left: 61%; animation-delay: 4.2s; animation-duration: 8.5s; }
+.embers span:nth-child(6) { left: 74%; animation-delay: 2.4s; animation-duration: 6.8s; width: 5px; height: 5px; }
+.embers span:nth-child(7) { left: 86%; animation-delay: 5.1s; animation-duration: 9.5s; }
+.embers span:nth-child(8) { left: 94%; animation-delay: 1.2s; animation-duration: 7.2s; width: 4px; height: 4px; }
+@keyframes ember {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  10%  { opacity: .95; }
+  100% { transform: translate(30px, -95vh) scale(.3); opacity: 0; }
 }
 
 .hero .content {
   position: relative;
   text-align: center;
-  max-width: 800px;
+  max-width: 900px;
   padding: 20px;
 }
-
 .hero h2 {
-  font-family: 'Spectral', serif; 
+  font-family: 'Spectral', serif;
   font-style: italic;
   font-weight: 300;
-  font-size: clamp(25px, 3vw, 30px);
+  font-size: clamp(22px, 3vw, 32px);
   margin-bottom: 10px;
-  color:#ffffff;
+  color: #fff;
 }
-
 .hero h1.bojonegoro {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: clamp(40px, 8vw, 100px);
-  font-weight: 700;
-  color: #c60101d5;
-  margin: 20px 0;
+  font-family: 'Archivo Black', 'Arial Black', sans-serif;
+  font-size: clamp(40px, 9vw, 112px);
+  font-weight: 400; /* Archivo Black sudah tebal; 700 memicu faux-bold yang membuat huruf menggumpal */
+  letter-spacing: .01em;
+  color: #ff2d2d;
+  margin: 18px 0;
+  line-height: 1.05;
+  /* bayangan gelap (bukan glow merah) supaya huruf tetap tegas di atas api */
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .55), 0 6px 26px rgba(0, 0, 0, .9);
+  -webkit-text-stroke: 1px rgba(60, 0, 0, .55);
+  animation: flicker 3.2s ease-in-out 1.6s infinite;
 }
-
+/* kedip lembut lewat kecerahan, bukan lewat glow */
+@keyframes flicker {
+  0%, 100% { filter: brightness(1); }
+  25%      { filter: brightness(1.15); }
+  50%      { filter: brightness(.95); }
+  75%      { filter: brightness(1.2); }
+}
 .hero p {
   font-size: clamp(14px, 2vw, 18px);
-  margin-top: 5px;
+  margin: 6px auto 0;
+  max-width: 640px;
   color: #ddd;
 }
 
-/* Explore Section */
+.scroll-hint {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  margin-left: -23px;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: bob 2s ease-in-out infinite, ring 2s ease-out infinite;
+}
+.scroll-hint:hover { color: #fff; background: rgba(255, 255, 255, .2); }
+.scroll-hint svg { width: 20px; height: 20px; }
+
+/* ---------- Explore ---------- */
 .explore {
   text-align: center;
-  padding: 80px 20px;
+  padding: 90px 20px;
   background: #000;
   box-sizing: border-box;
 }
+.explore h2 { font-size: clamp(22px, 4vw, 34px); margin-bottom: 10px; font-weight: 600; }
+.explore p  { font-size: clamp(14px, 2vw, 18px); margin-bottom: 44px; color: #ccc; }
+.explore .white  { color: #fff; }
+.explore .yellow { color: #ffe99a; }
+.explore .red    { color: #ff4444; font-weight: 600; }
 
-.explore h2 {
-  font-size: clamp(22px, 4vw, 32px);
-  margin-bottom: 10px;
-}
-
-.explore p {
-  font-size: clamp(14px, 2vw, 18px);
-  margin-bottom: 40px;
-  color: #ccc;
-}
-
-/* grid container */
 .explore .places-grid {
   display: flex;
   justify-content: center;
@@ -111,129 +138,112 @@ body {
   margin: 0 auto;
   max-width: 1200px;
   padding: 0 10px;
-  gap: 30px;                
-}
-
-/* card as <a class="place"> */
-.explore .place {
-  display: block;          
-  width: 260px;                
-  flex: 0 0 260px;             
-  background: #111;
-  border-radius: 18px;
-  overflow: hidden;
-  text-decoration: none;
-  color: #fff;
-  transition: transform 0.35s cubic-bezier(.2,.9,.3,1), box-shadow 0.35s;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
-}
-
-/* image di dalam card */
-.explore .place img {
-  display: block;
-  width: 100%;
-  height: 300px;               
-  object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-/* hover efek zoom & lift */
-.explore .place:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 18px 40px rgba(0,0,0,0.6);
-}
-.explore .place:hover img {
-  transform: scale(1.08);
-}
-
-/* judul card */
-.explore .place h3 {
-  margin: 12px 10px 18px;
-  font-size: 16px;
-  font-family: 'Poppins', sans-serif;
-    font-weight: 600;
-  color: #fffbeb;
-  text-align: center;
-}
-.explore .white { 
-  color: #ffffff; 
-}
-
-.explore .yellow { 
-  color: #ffe99a;   
-}
-
-.explore .red { 
-  color: #ff4444;  
-}
-
-/* animasi masuk (fade + up) untuk tiap .place */
-.explore .place {
-  opacity: 0;
-  transform: translateY(30px);
-  animation: fadeInUp 0.7s forwards;
-}
-.explore .place:nth-child(1) { animation-delay: 0.18s; }
-.explore .place:nth-child(2) { animation-delay: 0.36s; }
-.explore .place:nth-child(3) { animation-delay: 0.54s; }
-
-@keyframes fadeInUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ---------- Responsive: ubah layout ketika layar mengecil ---------- */
-@media (max-width: 1000px) {
-  .explore .place {
-    width: 46%;
-    flex: 0 0 46%;
-  }
-  .explore .place img { height: 220px; }
-}
-
-@media (max-width: 600px) {
-  .explore .places-grid {
-    gap: 18px;
-  }
-  .explore .place {
-    width: 100%;
-    flex: 0 0 100%;
-    border-radius: 14px;
-  }
-  .explore .place img { height: 220px; }
-  .explore h2 { font-size: clamp(20px, 6vw, 30px); }
-  .explore p { font-size: clamp(13px, 3vw, 16px); }
+  gap: 30px;
 }
 
 .explore .place {
   position: relative;
+  display: block;
+  width: 270px;
+  flex: 0 0 270px;
+  background: #111;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;            /* jaga gambar yang di-zoom tetap di dalam sudut membulat */
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+}
+.explore .place::after {
+  content: '';
+  position: absolute; left: 0; bottom: 0;
+  height: 3px; width: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.explore .place img {
+  display: block;
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  border-radius: 18px 18px 0 0;
+  transition: transform .8s var(--ease);
+}
+.explore .place:hover { transform: translateY(-12px); box-shadow: 0 22px 44px rgba(190, 7, 13, .35), 0 0 0 1px rgba(190, 7, 13, .5); color: #fff; }
+.explore .place:hover img { transform: scale(1.1); }
+.explore .place:hover::after { transform: scaleX(1); }
+.explore .place h3 {
+  margin: 14px 10px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fffbeb;
+  text-align: center;
 }
 
-.explore .place .overlay {
-  position: absolute;
-  inset: 0; 
-  background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
-  opacity: 0;
+/* ---------- Detail destinasi ---------- */
+.destinations {
+  padding: 30px 20px 80px;
+  max-width: 1240px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 20px;
-  transition: opacity 0.4s ease;
+  gap: 44px;
+  background: #000;
 }
 
-.explore .place:hover .overlay {
-  opacity: 1;
-}
-
-.explore .place .overlay h4 {
-  font-size: 16px;
-  margin: 0;
+.dest-card {
+  padding: 36px;
+  border-radius: 18px;
   color: #fff;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .55);
+  scroll-margin-top: 90px;
 }
+.dest-card.belimbing { background: linear-gradient(135deg, #6b8e23, #587a1a); }
+.dest-card.grogolan  { background: linear-gradient(135deg, #2a2a2a, #1a1a1a); }
+.dest-card.kayangan  { background: linear-gradient(135deg, #8b0000, #6e0000); }
 
-.explore .place .overlay p {
-  font-size: 13px;
-  margin-top: 5px;
-  color: #ddd;
+.dest-card h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 600; margin-bottom: 10px; }
+.dest-card h2::after {
+  content: '';
+  display: block;
+  width: 56px; height: 3px;
+  margin-top: 10px;
+  background: rgba(255, 255, 255, .7);
+  border-radius: 3px;
 }
+.dest-card p { margin-bottom: 24px; line-height: 1.7; max-width: 900px; }
 
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.photo-grid > div { overflow: hidden; isolation: isolate; border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+.photo-grid img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform .8s var(--ease), filter .4s;
+}
+.photo-grid > div:hover img { transform: scale(1.1); filter: brightness(1.08); }
 
+/* ---------- Responsif ---------- */
+@media (max-width: 1000px) {
+  .explore .place { width: 46%; flex: 0 0 46%; }
+  .explore .place img { height: 240px; }
+}
+@media (max-width: 767.98px) {
+  .photo-grid { grid-template-columns: 1fr; }
+  .photo-grid img { height: 230px; }
+  .dest-card { padding: 26px 22px; }
+}
+@media (max-width: 600px) {
+  .explore .places-grid { gap: 20px; }
+  .explore .place { width: 100%; flex: 0 0 100%; border-radius: 14px; }
+  .explore .place img { height: 230px; }
+}

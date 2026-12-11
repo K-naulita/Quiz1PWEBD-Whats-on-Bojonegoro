@@ -3,85 +3,121 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hometown Project</title>
+  <title>What's on Bojonegoro — Kartika Nana Naulita</title>
+  <meta name="description" content="What's on Bojonegoro: profile, hometown, food and must-visit places by Kartika Nana Naulita.">
+  <meta name="theme-color" content="#000000">
+  <script>document.documentElement.classList.add('js');</script>
 
   <!-- Bootstrap CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
   <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/index.css">
 
   <!-- Feather Icons -->
   <script src="https://unpkg.com/feather-icons"></script>
 </head>
-<body>
+<body class="page-index">
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark" style="background: rgba(0,0,0,0.4);">
+<nav class="navbar navbar-expand-lg navbar-dark site-nav">
   <div class="container justify-content-center">
-    <!-- Toggler untuk mobile -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-
     <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
       <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link active" href="index.html"><i data-feather="home"></i></a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="profile.html">Profile</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="hometown.html">Hometown</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="food.html">Food</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="places.html">Places</a>
-        </li>
+        <li class="nav-item"><a class="nav-link active" href="index.html" aria-label="Home" aria-current="page"><i data-feather="home"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="hometown.html">Hometown</a></li>
+        <li class="nav-item"><a class="nav-link" href="food.html">Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="places.html">Places</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
+<main>
+  <!-- Ambient background -->
+  <div class="ambient" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="spark s1"></span>
+    <span class="spark s2"></span>
+    <span class="spark s3"></span>
+    <span class="spark s4"></span>
+  </div>
+
   <!-- Hero Section -->
-  <section class="hero container my-5">
-    <div class="row align-items-center">
+  <section class="hero container">
+    <div class="row align-items-center g-4">
       <!-- Left Content -->
-      <div class="col-md-6 left-content">
-        <h2>
+      <div class="col-lg-5 left-content">
+        <p class="eyebrow" data-reveal>What's on Bojonegoro</p>
+        <h2 data-reveal style="--d:.1s">
           Everything is <span class="highlight">possible</span>,<br>
           even if <span class="danger">impossible</span>.
         </h2>
-        <div class="small-images d-flex gap-2 mt-3">
-          <img src="images/foto1.png" alt="Foto 1" class="img-fluid rounded">
-          <img src="images/foto2.png" alt="Foto 2" class="img-fluid rounded">
+        <div class="small-images">
+          <img src="images/foto1.png" alt="Foto 1" class="rounded float-a" data-reveal="zoom" style="--d:.35s" data-tilt="12">
+          <img src="images/foto2.png" alt="Foto 2" class="rounded float-b" data-reveal="zoom" style="--d:.5s" data-tilt="12">
         </div>
       </div>
 
       <!-- Right Content -->
-      <div class="col-md-6 right-content text-center mt-4 mt-md-0">
-        <img src="images/bg.png" alt="Background" class="img-fluid big-image rounded">
-        <div class="caption mt-3">
-          <h1>Kartika Nana<br>Naulita</h1>
-          <p>[ As Sansekerta’s : star ]</p>
-          <a href="profile.html" class="btn btn-primary">Read more</a>
+      <div class="col-lg-7 right-content" data-reveal="right" style="--d:.2s">
+        <div class="hero-card">
+          <img src="images/bg-hero.webp" alt="Kartika Nana Naulita" class="big-image">
+          <div class="shade"></div>
+          <div class="caption">
+            <h1>Kartika Nana<br>Naulita</h1>
+            <p>[ As Sansekerta’s : star ]</p>
+            <a href="profile.html" class="btn btn-read">Read more <i data-feather="arrow-right"></i></a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Feather Icons -->
-  <script>
-    feather.replace();
-  </script>
+  <!-- Explore -->
+  <section class="explore-nav container">
+    <h3 class="section-label" data-reveal>Explore the site</h3>
+    <div class="tiles" data-stagger=".12">
+      <a href="profile.html" class="tile">
+        <img src="images/thumbs/profile.webp" alt="" loading="lazy">
+        <span class="tile-body"><small>01</small><strong>Profile</strong></span>
+      </a>
+      <a href="hometown.html" class="tile">
+        <img src="images/thumbs/hometown.webp" alt="" loading="lazy">
+        <span class="tile-body"><small>02</small><strong>Hometown</strong></span>
+      </a>
+      <a href="food.html" class="tile">
+        <img src="images/thumbs/food.webp" alt="" loading="lazy">
+        <span class="tile-body"><small>03</small><strong>Food</strong></span>
+      </a>
+      <a href="places.html" class="tile">
+        <img src="images/thumbs/places.webp" alt="" loading="lazy">
+        <span class="tile-body"><small>04</small><strong>Places</strong></span>
+      </a>
+    </div>
+  </section>
+</main>
 
-  <!-- Bootstrap JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<footer class="site-footer">
+  <strong>What's on Bojonegoro</strong><span class="dot">•</span>Kartika Nana Naulita<span class="dot">•</span>5025241021
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to top"><i data-feather="arrow-up"></i></button>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

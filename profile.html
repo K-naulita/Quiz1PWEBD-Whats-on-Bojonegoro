@@ -3,87 +3,85 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile</title>
+  <title>Profile — Kartika Nana Naulita</title>
+  <meta name="theme-color" content="#000000">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/profile.css">
   <script src="https://unpkg.com/feather-icons"></script>
-
-<!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-<!-- Bootstrap JS Bundle -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
 </head>
-<body>
+<body class="page-profile">
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark" style="background: rgba(0,0,0,0.4); position: sticky; top: 0; z-index: 1000;">
+<nav class="navbar navbar-expand-lg navbar-dark site-nav">
   <div class="container justify-content-center">
-    <!-- Toggler untuk mobile -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavProfile">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
-
-    <div class="collapse navbar-collapse justify-content-center" id="navbarNavProfile">
+    <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
       <ul class="navbar-nav">
-        <li class="nav-item">
-          <a class="nav-link" href="index.html"><i data-feather="home"></i></a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link active" href="profile.html">Profile</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="hometown.html">Hometown</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="food.html">Food</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="places.html">Places</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html" aria-label="Home"><i data-feather="home"></i></a></li>
+        <li class="nav-item"><a class="nav-link active" href="profile.html" aria-current="page">Profile</a></li>
+        <li class="nav-item"><a class="nav-link" href="hometown.html">Hometown</a></li>
+        <li class="nav-item"><a class="nav-link" href="food.html">Food</a></li>
+        <li class="nav-item"><a class="nav-link" href="places.html">Places</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
+<main>
   <!-- Hero Section -->
-  <section class="hero">
-    <a href="#profile-section" class="next-btn">
+  <section class="hero" id="top">
+    <a href="#profile-section" class="next-btn" aria-label="Scroll to profile" data-scroll-to="#profile-section">
       <i data-feather="chevron-down"></i>
     </a>
   </section>
 
   <!-- Profile Section -->
   <section id="profile-section" class="profile-card">
-    <div class="profile-left">
-      <img src="images/profil3.JPG" alt="My Photo">
+    <div class="profile-left" data-reveal="left">
+      <div class="photo-frame">
+        <img src="images/profil3.JPG" alt="Kartika Nana Naulita" data-tilt="10">
+      </div>
     </div>
     <div class="profile-right">
-      <h1><span>Kartika</span> <span class="highlight">Nana</span> <span>Naulita</span></h1>
-      <p class="desc">
-        A passionate second-year Informatics Engineering student with strong creativity 
-        and excellent public speaking skills. Actively involved in technology communities, 
+      <h1 data-reveal style="--d:.1s"><span>Kartika</span> <span class="highlight">Nana</span> <span>Naulita</span></h1>
+      <p class="desc" data-reveal style="--d:.25s">
+        A passionate second-year Informatics Engineering student with strong creativity
+        and excellent public speaking skills. Actively involved in technology communities,
         competitions, and volunteer activities, always striving to learn, grow, and inspire others.
       </p>
-      <div class="footer-info">
-        <p>Informatics '24</p>
-        <p>5025241021</p>
+      <div class="footer-info" data-reveal style="--d:.4s">
+        <span class="chip">Informatics '24</span>
+        <span class="chip">5025241021</span>
       </div>
     </div>
   </section>
 
   <!-- Extra Section bawah profile -->
-  <section class="profile-extra">
-    <img src="images/profil4.png" alt="aktivitas">
+  <section class="profile-extra" data-reveal="fade">
+    <img src="images/profil4.png" alt="Experiences &amp; Activities — Staf Material &amp; Method Ini Lho ITS! 2025, Staf Robotika Mengajar UKM Robotika, Staf Material GEREX 2025, Staf Material BST Schematics 2025" loading="lazy">
   </section>
+</main>
 
-  <script>
-    feather.replace();
-    window.addEventListener("scroll", () => {
-      const navbar = document.querySelector(".navbar");
-      navbar.classList.toggle("scrolled", window.scrollY > 50);
-    });
-  </script>
+<footer class="site-footer">
+  <strong>What's on Bojonegoro</strong><span class="dot">•</span>Kartika Nana Naulita<span class="dot">•</span>5025241021
+</footer>
+
+<button class="to-top" type="button" aria-label="Back to top"><i data-feather="arrow-up"></i></button>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

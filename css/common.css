@@ -1,0 +1,237 @@
+/* =========================================================
+   common.css — gaya bersama semua halaman
+   (navbar, animasi, reveal, lightbox, footer, dll.)
+   Dimuat SETELAH Bootstrap supaya background body tidak ditimpa.
+   ========================================================= */
+
+:root {
+  --accent: #bb080e;
+  --accent-text: #ff5a5f;
+  --accent-2: #ffe99a;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  animation: pageIn .7s var(--ease) both;
+}
+
+body.is-leaving {
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+
+img { max-width: 100%; }
+
+::selection { background: var(--accent); color: #fff; }
+
+/* ---------- Scrollbar ---------- */
+html { scrollbar-color: var(--accent) #0a0a0a; scrollbar-width: thin; }
+
+/* ---------- Progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  z-index: 1100;
+  pointer-events: none;
+}
+
+/* ---------- Navbar ---------- */
+.site-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 14px 20px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.7), rgba(0,0,0,0));
+  transition: background .4s ease, padding .4s ease, box-shadow .4s ease;
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+}
+
+.site-nav.scrolled {
+  background: rgba(8, 8, 8, .78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  padding: 8px 20px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+}
+
+.site-nav .nav-link {
+  position: relative;
+  color: #f4f4f4;
+  font-weight: 600;
+  font-size: .95rem;
+  margin: 0 18px;
+  padding: 6px 0 !important;
+  display: inline-flex;
+  align-items: center;
+  transition: color .3s ease, transform .3s var(--ease);
+}
+
+.site-nav .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link.active { color: var(--accent-text) !important; }
+
+.site-nav .nav-link:hover { transform: translateY(-2px); }
+
+.site-nav .nav-link:hover::after,
+.site-nav .nav-link.active::after { transform: scaleX(1); }
+
+.site-nav .nav-link svg,
+.site-nav .nav-link i {
+  width: 20px; height: 20px;
+  vertical-align: middle;
+}
+
+.site-nav .navbar-toggler { border-color: rgba(255,255,255,.35); }
+.site-nav .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(255,255,255,.2); }
+
+@media (max-width: 991.98px) {
+  .site-nav { background: rgba(8, 8, 8, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .site-nav .container { justify-content: flex-end !important; }
+  .site-nav .navbar-collapse {
+    margin-top: 10px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+  }
+  .site-nav .nav-link { margin: 6px 0; }
+}
+
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
+
+/* ---------- Reveal on scroll ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: var(--d, 0s);
+  will-change: opacity, transform;
+}
+.js [data-reveal="left"]  { transform: translateX(-48px); }
+.js [data-reveal="right"] { transform: translateX(48px); }
+.js [data-reveal="zoom"]  { transform: scale(.92); }
+.js [data-reveal="fade"]  { transform: none; }
+.js [data-reveal].in { opacity: 1; transform: none; }
+
+/* ---------- Split text (huruf muncul satu-satu) ---------- */
+.split-word { display: inline-block; white-space: nowrap; }
+.split-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(70%) rotate(5deg);
+  animation: charIn .9s var(--ease) forwards;
+  animation-delay: calc(var(--base, 0ms) + var(--i) * 45ms);
+}
+@keyframes charIn { to { opacity: 1; transform: none; } }
+
+/* ---------- Tombol panah turun ---------- */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 rgba(255,255,255,.35); }
+  100% { box-shadow: 0 0 0 18px rgba(255,255,255,0); }
+}
+
+/* ---------- Tombol kembali ke atas ---------- */
+.to-top {
+  position: fixed;
+  right: 22px; bottom: 22px;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.2);
+  background: rgba(10,10,10,.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  display: grid; place-items: center;
+  cursor: pointer;
+  z-index: 900;
+  opacity: 0;
+  transform: translateY(16px) scale(.9);
+  pointer-events: none;
+  transition: opacity .35s ease, transform .35s var(--ease), background .3s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--accent); }
+.to-top svg { width: 20px; height: 20px; }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0;
+  z-index: 2000;
+  background: rgba(0,0,0,.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 14px;
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s ease, visibility .3s;
+  cursor: zoom-out;
+}
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img {
+  max-width: 92vw; max-height: 82vh;
+  border-radius: 12px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.7);
+  transform: scale(.94);
+  transition: transform .45s var(--ease);
+}
+.lightbox.open img { transform: scale(1); }
+.lightbox p { margin: 0; color: #ddd; font-size: .95rem; }
+.lightbox .lb-close {
+  position: absolute; top: 18px; right: 22px;
+  background: none; border: 0; color: #fff;
+  font-size: 34px; line-height: 1; cursor: pointer;
+}
+[data-lightbox] { cursor: zoom-in; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  padding: 38px 20px 42px;
+  text-align: center;
+  background: #000;
+  color: #8d8d8d;
+  font-family: 'Poppins', 'Montserrat', sans-serif;
+  font-size: .85rem;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.site-footer strong { color: #e8e8e8; font-weight: 600; }
+.site-footer .dot { color: var(--accent-text); margin: 0 8px; }
+
+/* ---------- Hormati preferensi "kurangi gerakan" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
